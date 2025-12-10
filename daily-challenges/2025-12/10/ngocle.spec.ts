@@ -24,7 +24,6 @@ function isPrime(num: number){
     console.log(`${num} Số này là số nguyên tố`);
 }
 
-//console.log(isPrime(1));
 isPrime(1);
 isPrime(10);
 isPrime(7);
@@ -78,7 +77,7 @@ test("Add Product", async({page}) => {
         const totalPrice = await page.locator(`tbody tr td:nth-child(4)`).allInnerTexts()
         const values = totalPrice.map(t => Number(t.replace("$", "").trim()));
         const cartTotal = values.reduce((sum, v) => sum + v, 0);
-        const displayedTotal = parseInt((await page.locator("//td[@class = 'total-price']").innerText()).replace('$', ''));
+        const displayedTotal = Number.parseInt((await page.locator("//td[@class = 'total-price']").innerText()).replace('$', ''));
         expect(cartTotal).toBe(displayedTotal);
         await page.close();
     })
