@@ -8,14 +8,14 @@ Một số nguyên tố là số chỉ có đúng hai ước là 1 và chính n�
 - Viết một hàm JavaScript có tên `isPrime` để kiểm tra xem một số có phải là số nguyên tố không.
 - Nếu số là số nguyên tố, in ra "Số này là số nguyên tố". Nếu không phải, in ra "Số này không phải là số nguyên tố".*/
 
-function isPrime(num: number){
-    if(num < 2){
+function isPrime(num: number) {
+    if (num < 2) {
         console.log(`${num} Số này không phải là số nguyên tố`);
         return;
     }
 
-    for(let i=2; i <= Math.sqrt(num); i++){
-        if(num % i === 0){
+    for (let i = 2; i <= Math.sqrt(num); i++) {
+        if (num % i === 0) {
             console.log(`${num} Số này không phải là số nguyên tố`);
             return;
         }
@@ -40,40 +40,40 @@ Viết code automation cho test case sau:
 - Kiểm số lượng sản phẩm đúng.
 - (Nâng cao) Kiểm tra tổng tiền sản phẩm đúng (tổng tiền = tổng (số lượng * đơn giá))*/
 
-import {test, expect} from "@playwright/test"
+import { test, expect } from "@playwright/test"
 
-test("Add Product", async({page}) => {
+test("Add Product", async ({ page }) => {
     const row = page.locator('//tbody//tr');
 
-    await test.step("Go to Product Page", async() => {
+    await test.step("Go to Product Page", async () => {
         await page.goto('https://material.playwrightvn.com/');
         await page.locator(`//a[contains(text(), 'Product page')]`).click();
     })
 
-    await test.step("Thêm vào giỏ hàng 2 sản phẩm 1.", async() => {
+    await test.step("Thêm vào giỏ hàng 2 sản phẩm 1.", async () => {
         await page.locator(`//button[@data-product-id = 1]`).dblclick();
     })
 
-    await test.step("Thêm vào giỏ hàng 2 sản phẩm 2.", async() => {
+    await test.step("Thêm vào giỏ hàng 2 sản phẩm 2.", async () => {
         await page.locator(`//button[@data-product-id = 2]`).dblclick();
     })
 
-    await test.step("Thêm vào giỏ hàng 3 sản phẩm 3.", async() => {
-        for(let i=0; i < 3; i++){
+    await test.step("Thêm vào giỏ hàng 3 sản phẩm 3.", async () => {
+        for (let i = 0; i < 3; i++) {
             await page.locator(`//button[@data-product-id = 3]`).click();
         }
     })
 
-    await test.step("Kiểm số lượng sản phẩm đúng.", async() => {
-        const expectedValue = ['2','2','3'];
+    await test.step("Kiểm số lượng sản phẩm đúng.", async () => {
+        const expectedValue = ['2', '2', '3'];
         await expect(row).toHaveCount(3);
-        for(let i=0; i<3; i++){
+        for (let i = 0; i < 3; i++) {
             const col = await row.nth(i).locator("td").nth(2);
             await expect(col).toHaveText(expectedValue[i]);
         }
     })
 
-    await test.step("Kiểm tra tổng tiền sản phẩm đúng ", async() => {
+    await test.step("Kiểm tra tổng tiền sản phẩm đúng ", async () => {
         const totalPrice = await page.locator(`tbody tr td:nth-child(4)`).allInnerTexts()
         const values = totalPrice.map(t => Number(t.replace("$", "").trim()));
         const cartTotal = values.reduce((sum, v) => sum + v, 0);
