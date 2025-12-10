@@ -48,7 +48,6 @@ test("2025-12-08", async ({ page }) => {
         await page.locator(xpathEmail).fill(email);
         //Gender
         await page.locator("//input[@id='female']").check();
-        //await page.locator("//input[@id='male']").check();
         //Hobbies
         await page.locator("//input[@id='reading']").setChecked(false);
         await page.locator("//input[@id='traveling']").setChecked(false);
@@ -59,8 +58,6 @@ test("2025-12-08", async ({ page }) => {
         await page.locator("//select[@id='country']").selectOption({ value: "australia" });
         //Date of Birth
         await page.locator("//input[@id='dob']").fill("2025-11-11");
-        //Profile Picture
-        //await page.locator("//input[@id='profile']").setInputFiles("tests/Img/meobeo.jpg");
         //Biography
         await page.locator("//textarea[@id='bio']").fill("PlaywrightVN Là học viện Playwright ở Việt Nam");
         //Rate US
