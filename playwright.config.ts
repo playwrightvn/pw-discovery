@@ -24,6 +24,13 @@ export default defineConfig({
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
+     // Emulates the browser locale.
+    //locale: 'en-GB',
+
+    // Emulates the browser timezone.
+    //timezoneId: 'Europe/Paris',
+
+    //permissions: ['camera', 'microphone'],
     /* Base URL to use in actions like `await page.goto('/')`. */
     // baseURL: 'http://127.0.0.1:3000',
 
